@@ -143,6 +143,18 @@ with guncelleme:
         islem("CALL sp_stok_guncelle(%s, %s, %s)",
               (kayit["urun_id"], kayit["raf_id"], yeni), "Stok güncellendi.")
 
+    st.divider()
+    st.subheader("Sevkiyat iptali")
+    iptal = sec("İptal edilecek sevkiyat", calistir("""
+        SELECT s.sevkiyat_id, m.firma_adi, s.durum FROM sevkiyat s
+        JOIN musteri m ON m.kullanici_id = s.musteri_id
+        WHERE s.durum IN ('Hazırlanıyor', 'Yolda') ORDER BY 1"""),
+        "sevkiyat_id",
+        lambda s: f"#{s['sevkiyat_id']} - {s['firma_adi']} - {s['durum']}", "iptal")
+    if st.button("Sevkiyatı iptal et", disabled=not iptal):
+        islem("UPDATE sevkiyat SET durum = 'İptal' WHERE sevkiyat_id = %s",
+              (iptal["sevkiyat_id"],), "Sevkiyat iptal edildi, stok geri eklendi.")
+
 # ---------------- SİLME ----------------
 with silme:
     st.caption("Yalnızca 'Hazırlanıyor' durumundaki sevkiyatlar silinebilir. "

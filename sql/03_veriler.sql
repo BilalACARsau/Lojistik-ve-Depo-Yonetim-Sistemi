@@ -17,7 +17,7 @@ INSERT INTO depo_bolgesi (depo_id, bolge_kodu, sicaklik_tipi) VALUES
 (1, 'A', 'Kuru Yük'), (1, 'B', 'Soğuk Hava'), (2, 'A', 'Kuru Yük'), (3, 'A', 'Kuru Yük');
 
 INSERT INTO raf (bolge_id, raf_kodu, maks_agirlik) VALUES
-(1, 'A-01', 2000), (2, 'B-01', 1500), (3, 'A-01', 3000), (4, 'A-01', 2000), (1, 'A-02', 2000);
+(1, 'A-01', 2000), (2, 'B-01', 1500), (3, 'A-01', 3000), (4, 'A-01', 3000), (1, 'A-02', 2000);
 
 -- 1-3 personel, 4-6 musteri
 INSERT INTO kullanici (ad, soyad, eposta, telefon) VALUES
