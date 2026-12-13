@@ -1,6 +1,6 @@
 # Lojistik ve Depo Yönetim Sistemi
 
-PostgreSQL veritabanı (15 tablo, 4 fonksiyon/saklı yordam, 4 tetikleyici) ve Python + Streamlit arayüzü.
+PostgreSQL veritabanı (15 tablo, 4 fonksiyon/saklı yordam, 12 tetikleyici) ve Python + Streamlit arayüzü.
 
 ## Kurulum
 1. PostgreSQL'de `lojistik_db` veritabanını oluşturun.
