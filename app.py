@@ -136,7 +136,9 @@ with guncelleme:
     kayit = sec("Stok kaydı", satirlar, "anahtar",
                 lambda s: f"{s['urun_adi']} | {s['depo_adi']} / {s['raf_kodu']} | {s['miktar']} adet",
                 "guncel_stok")
-    yeni = st.number_input("Yeni miktar", min_value=0, step=1)
+    yeni = st.number_input("Yeni miktar", min_value=0, step=1,
+                           value=kayit["miktar"] if kayit else 0,
+                           key=f"yeni_{kayit['anahtar']}_{kayit['miktar']}" if kayit else "yeni_bos")
     if st.button("Stoku güncelle", disabled=not kayit):
         islem("CALL sp_stok_guncelle(%s, %s, %s)",
               (kayit["urun_id"], kayit["raf_id"], yeni), "Stok güncellendi.")
